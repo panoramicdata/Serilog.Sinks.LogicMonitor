@@ -125,17 +125,18 @@ public static class LoggerConfigurationLogicMonitorExtensions
 		LogicMonitorSink lmSink,
 		LogicMonitorSinkSettings? settings)
 	{
+		settings ??= new LogicMonitorSinkSettings();
 		var batchingOptions = new PeriodicBatchingSinkOptions
 		{
-			BatchSizeLimit = settings?.BatchSizeLimit ?? LogicMonitorSink.DefaultBatchSizeLimit,
-			Period = settings?.Period ?? DefaultPeriod,
+			BatchSizeLimit = settings.BatchSizeLimit,
+			Period = settings.Period ?? DefaultPeriod,
 			EagerlyEmitFirstEvent = true,
-			QueueLimit = settings?.QueueLimit ?? LogicMonitorSink.DefaultQueueLimit
+			QueueLimit = settings.QueueLimit
 		};
 		var batchingSink = new PeriodicBatchingSink(lmSink, batchingOptions);
 		return sinkConfiguration.Sink(
 			batchingSink,
-			settings?.RestrictedToMinimumLevel ?? LevelAlias.Minimum,
-			settings?.LevelSwitch);
+			settings.RestrictedToMinimumLevel,
+			settings.LevelSwitch);
 	}
 }
