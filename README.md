@@ -51,3 +51,8 @@ var logger = new LoggerConfiguration()
 	)
 	.CreateLogger();
 ```
+
+
+## Breaking changes
+
+- The `WriteTo.LogicMonitor(...)` overloads no longer take the separate `restrictedToMinimumLevel`, `period`, `formatProvider`, `batchSizeLimit`, `queueLimit` and `levelSwitch` parameters. Pass a `LogicMonitorSinkSettings` instance (with `RestrictedToMinimumLevel`, `Period`, `FormatProvider`, `BatchSizeLimit`, `QueueLimit` and `LevelSwitch` properties) as the final `settings` parameter instead. Calls that only pass the client options, the device identifier and the field writers are unaffected.
